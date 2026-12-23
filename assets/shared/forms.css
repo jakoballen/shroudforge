@@ -61,13 +61,16 @@ form input::file-selector-button {
     margin-top: 1.25rem;
     padding: .8rem;
     border: 0;
-    background: var(--accent);
+    background: var(--accent-strong);
     color: var(--on-accent);
     font-weight: 700;
 }
 
 .page-main form button:not(.minor):hover {
-    filter: brightness(1.1);
+    border: 2px solid var(--accent-strong);
+    background: var(--on-accent);
+    color: var(--accent-strong);
+    padding: calc(.8rem - 2px);
 }
 
 .page-main #msg {
