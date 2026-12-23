@@ -1,0 +1,7 @@
+.tool {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 1.5rem;
+}

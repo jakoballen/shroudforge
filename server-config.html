@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e7efed">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101b22">
+  <title>ShroudForge server configuration</title>
+  <link rel="icon" href="assets/shared/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/shared/theme.css">
+  <link rel="stylesheet" href="assets/shared/components.css">
+  <link rel="stylesheet" href="assets/shared/forms.css">
+  <link rel="stylesheet" href="assets/config/config.css">
+  <script src="assets/shared/analytics-consent.js" defer></script>
+</head>
+<body class="config">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-nav">
+      <a class="brand-lockup" href="index.html" aria-label="ShroudForge home">
+        <img src="assets/shared/favicon.svg" alt="" width="40" height="40">
+        <span>ShroudForge</span>
+      </a>
+      <nav class="tool-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="flame-reset.html">World save</a>
+        <a href="character-editor.html">Character</a>
+        <a href="server-config.html" aria-current="page">Server config</a>
+      </nav>
+    </div>
+  </header>
+  <header class="page-intro">
+    <h1>Set up your server</h1>
+    <p>Load your <code>enshrouded_server.json</code> or start from the defaults, then download the new file. Everything stays in your browser.</p>
+  </header>
+  <main id="main" class="page-main" tabindex="-1">
+    <form id="server-form" aria-label="Server configuration">
+      <section class="tool">
+        <label for="file">Existing configuration (optional)</label>
+        <input type="file" id="file" accept=".json" aria-describedby="file-help">
+        <p id="file-help">Choose an existing JSON file to edit, or leave empty to start with the defaults.</p>
+      </section>
+      <div id="fields"></div>
+      <button id="go" type="button">Download configuration</button>
+      <p id="msg" role="status" aria-live="polite"></p>
+    </form>
+    <p>Stop the server and back up the old file before replacing it.</p>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>Unofficial fan tools, not affiliated with Keen Games. Your files stay on your device.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="privacy.html">Privacy</a>
+        <a href="https://github.com/jakoballen/shroudforge" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button class="privacy-settings" type="button">Privacy settings</button>
+      </nav>
+    </div>
+  </footer>
+  <script src="assets/config/script.js"></script>
+</body>
+</html>

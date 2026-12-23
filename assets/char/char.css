@@ -1,0 +1,106 @@
+.character-editor .editor-form {
+    margin-top: 3rem;
+}
+
+.character-editor fieldset {
+    margin: 2rem 0 0;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--panel);
+}
+
+.character-editor legend {
+    padding: 0 .4rem;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.character-editor .field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .25rem .75rem;
+    margin-bottom: 1rem;
+}
+
+.character-editor .field label {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.character-editor .field input,
+.character-editor .field select {
+    width: 100%;
+}
+
+.character-editor .editor-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1rem;
+}
+
+.character-editor .editor-grid .field {
+    margin-bottom: .75rem;
+}
+
+.character-editor .editor-grid .check {
+    grid-column: 1 / -1;
+}
+
+.character-editor h3 {
+    font-size: 1.1rem;
+    margin: 0 0 .5rem;
+}
+
+.character-editor .save-info {
+    margin: 1rem 0;
+    padding: 1rem;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+}
+
+.character-editor .save-info dl {
+    margin: 0;
+}
+
+.character-editor .save-info dd {
+    overflow-wrap: anywhere;
+}
+
+.character-editor .save-info details {
+    margin-top: 1rem;
+}
+
+.character-editor .save-info ul {
+    padding-left: 1.25rem;
+    overflow-wrap: anywhere;
+}
+
+.character-editor .hint {
+    margin: .35rem 0 0;
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.character-editor .fog-select {
+    width: 100%;
+}
+
+.character-editor input[aria-invalid="true"] {
+    border-color: var(--error);
+}
+
+.character-editor .findings dd {
+    margin-bottom: 1.25rem;
+}
+
+@media (max-width: 34rem) {
+    .character-editor fieldset {
+        padding: .8rem;
+    }
+
+    .character-editor .editor-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

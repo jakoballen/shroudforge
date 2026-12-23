@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e7efed">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101b22">
+    <title>ShroudForge world save reset</title>
+    <link rel="icon" href="assets/shared/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/shared/theme.css">
+    <link rel="stylesheet" href="assets/shared/components.css">
+    <link rel="stylesheet" href="assets/shared/forms.css">
+    <link rel="stylesheet" href="assets/save/save.css">
+    <script src="assets/shared/analytics-consent.js" defer></script>
+</head>
+
+<body class="save-page">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+        <div class="site-nav">
+            <a class="brand-lockup" href="index.html" aria-label="ShroudForge home">
+                <img src="assets/shared/favicon.svg" alt="" width="40" height="40">
+                <span>ShroudForge</span>
+            </a>
+            <nav class="tool-nav" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="flame-reset.html" aria-current="page">World save</a>
+                <a href="character-editor.html">Character</a>
+                <a href="server-config.html">Server config</a>
+            </nav>
+        </div>
+    </header>
+
+    <header class="page-intro">
+        <h1>Start your world’s flame over</h1>
+        <p>Reset the Flame Altar to level 1 and clear world knowledge in an Enshrouded <code>.ksd</code> world save.
+            Your save is edited in your browser and is never uploaded.</p>
+        <div class="ladder" role="img" aria-label="Flame levels 11 down to 1">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+    </header>
+
+    <main id="main" class="page-main" tabindex="-1">
+        <form class="tool" id="world-form" aria-labelledby="tool-title">
+            <h2 id="tool-title">Reset a save</h2>
+            <p id="file-help">Stop the game or server and keep a copy of your original save first.</p>
+            <label for="file">World save file</label>
+            <input type="file" id="file" accept=".ksd" aria-describedby="file-help">
+            <label class="check"><input type="checkbox" id="flame" checked> Set flame level to 1</label>
+            <label class="check"><input type="checkbox" id="know" checked> Empty world knowledge</label>
+            <button id="go" type="button">Reset and download</button>
+            <p id="msg" role="status" aria-live="polite"></p>
+        </form>
+
+        <section>
+            <h2>What it changes</h2>
+            <dl>
+                <dt>Flame Altar level</dt>
+                <dd>Sets both stored copies of the level to 1. If the two copies disagree, nothing is changed.</dd>
+                <dt>World knowledge</dt>
+                <dd>Replaces the world’s list of knowledge entries with an empty one.</dd>
+                <dt>Everything else</dt>
+                <dd>Other world data, including bases, is left as it was. Only the checksums and lengths needed for your
+                    chosen resets are updated.</dd>
+            </dl>
+        </section>
+
+        <section>
+            <h2>How to use it</h2>
+            <ol>
+                <li>Close the game, or stop your dedicated server.</li>
+                <li>Back up the whole save folder.</li>
+                <li>Choose your newest world file, pick what to reset, and download the result.</li>
+                <li>Put the downloaded file back under its original name. Remove “_NEW” that was added.</li>
+                <li>Load the world and check the Flame Altar.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>Safety checks</h2>
+            <p>Before editing, the tool checks the file’s structure and every section’s checksum. Afterwards, it reads
+                the result again and compares it with your original. If a check fails, you get an error and no download.
+            </p>
+            <p>Saves with an unfamiliar layout, for example after a game update, may be refused.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <p>Unofficial fan tools, not affiliated with Keen Games. Your files stay on your device.</p>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="privacy.html">Privacy</a>
+                <a href="https://github.com/jakoballen/shroudforge" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <button class="privacy-settings" type="button">Privacy settings</button>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/hash-wasm@4.11.0/dist/xxhash3.umd.min.js"></script>
+    <script src="assets/save/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,45 @@
+.home-main {
+    padding-top: 1rem;
+}
+
+.tool-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.tool-card {
+    display: block;
+    margin: 0;
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.tool-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 .5rem 1.25rem rgb(0 0 0 / 12%);
+}
+
+.tool-card h2 {
+    color: var(--accent);
+}
+
+.tool-card p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.tool-card .open {
+    display: block;
+    margin-top: 1rem;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tool-card {
+        transition: none;
+    }
+}

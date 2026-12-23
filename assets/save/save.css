@@ -1,0 +1,66 @@
+/* Eleven flame levels; only level 1 stays lit. */
+.save-page .ladder {
+    display: flex;
+    height: 3.5rem;
+    margin-top: 2rem;
+    flex-direction: row-reverse;
+    align-items: flex-end;
+    gap: .35rem;
+}
+
+.save-page .ladder i {
+    flex: 1;
+    height: 100%;
+    border: 1px solid var(--line);
+    border-radius: 50% 50% 3px 3px / 70% 70% 3px 3px;
+}
+
+.save-page .ladder i:nth-child(2) {
+    height: 93%;
+}
+
+.save-page .ladder i:nth-child(3) {
+    height: 86%;
+}
+
+.save-page .ladder i:nth-child(4) {
+    height: 79%;
+}
+
+.save-page .ladder i:nth-child(5) {
+    height: 72%;
+}
+
+.save-page .ladder i:nth-child(6) {
+    height: 65%;
+}
+
+.save-page .ladder i:nth-child(7) {
+    height: 58%;
+}
+
+.save-page .ladder i:nth-child(8) {
+    height: 51%;
+}
+
+.save-page .ladder i:nth-child(9) {
+    height: 44%;
+}
+
+.save-page .ladder i:nth-child(10) {
+    height: 37%;
+}
+
+.save-page .ladder i:nth-child(11) {
+    height: 30%;
+}
+
+.save-page .ladder i:last-child {
+    border-color: var(--accent);
+    background: var(--accent);
+    box-shadow: 0 0 1.5rem var(--accent);
+}
+
+.save-page form.tool {
+    margin-top: 3rem;
+}

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e7efed">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101b22">
+  <title>ShroudForge character editor</title>
+  <link rel="icon" href="assets/shared/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/shared/theme.css">
+  <link rel="stylesheet" href="assets/shared/forms.css">
+  <link rel="stylesheet" href="assets/char/char.css">
+  <script src="assets/shared/analytics-consent.js" defer></script>
+</head>
+<body class="config character-editor">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-nav">
+      <a class="brand-lockup" href="index.html" aria-label="ShroudForge home">
+        <img src="assets/shared/favicon.svg" alt="" width="40" height="40">
+        <span>ShroudForge</span>
+      </a>
+      <nav class="tool-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="flame-reset.html">World save</a>
+        <a href="character-editor.html" aria-current="page">Character</a>
+        <a href="server-config.html">Server config</a>
+      </nav>
+    </div>
+  </header>
+  <header class="page-intro">
+    <h1>Edit your character</h1>
+    <p>Change your character name, level, or current-level XP in an Enshrouded <code>.ksd</code> file. The original save is never overwritten. Unknown save layouts are rejected.</p>
+  </header>
+
+  <main id="main" class="page-main" tabindex="-1">
+    <form id="character-form" class="editor-form" aria-labelledby="editor-title">
+      <h2 id="editor-title">Choose a character save</h2>
+      <p id="backup-hint">Close the game and back up your character save before editing.</p>
+
+      <fieldset>
+        <legend>Character save</legend>
+        <div class="field">
+          <label for="file">Character save file</label>
+          <input type="file" id="file" accept=".ksd,application/octet-stream" aria-describedby="file-hint">
+          <p id="file-hint" class="hint">Choose an Enshrouded <code>.ksd</code> character save.</p>
+        </div>
+
+        <div id="save-info" class="save-info" role="region" aria-labelledby="save-info-title" hidden>
+          <h3 id="save-info-title">Save details</h3>
+          <dl>
+            <dt>File</dt>
+            <dd id="filename"></dd>
+            <dt>Character name</dt>
+            <dd id="current-name"></dd>
+            <dt>Character level</dt>
+            <dd id="current-level"></dd>
+            <dt>Current-level XP</dt>
+            <dd id="current-xp"></dd>
+          </dl>
+          <details>
+            <summary>Save sections detected</summary>
+            <ul id="sections"></ul>
+          </details>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Character details</legend>
+        <div class="editor-grid">
+          <div class="field">
+            <label for="name">New character name</label>
+            <input type="text" id="name" maxlength="15" autocomplete="off" aria-describedby="name-hint" disabled>
+            <p id="name-hint" class="hint">Required; 1–15 characters.</p>
+          </div>
+          <div class="field">
+            <label for="level">Character level</label>
+            <input type="number" id="level" min="1" max="50" step="1" aria-describedby="level-hint" disabled>
+            <p id="level-hint" class="hint">Whole number from 1 to 50.</p>
+          </div>
+          <div class="field">
+            <label for="xp">Current-level XP</label>
+            <input type="number" id="xp" min="0" max="4294967295" step="1" aria-describedby="xp-hint" disabled>
+            <p id="xp-hint" class="hint">Whole number from 0 to 4,294,967,295. Other player data is preserved unchanged.</p>
+          </div>
+          <label class="check" for="reset-xp">
+            <input type="checkbox" id="reset-xp" checked disabled>
+            Reset XP to 0 when changing level
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Map fog</legend>
+        <div class="field">
+          <label for="fog">Map fog action</label>
+          <select id="fog" class="fog-select" aria-describedby="fog-hint">
+            <option value="keep">Keep fog unchanged</option>
+            <option value="reveal">Reveal the map</option>
+            <option value="reset">Reset fog to the original default values</option>
+          </select>
+          <p id="fog-hint" class="hint">Choose to keep, reveal, or reset map visibility. Character knowledge, quests, and discoveries are preserved.</p>
+        </div>
+      </fieldset>
+
+      <button id="download" type="button" aria-describedby="download-hint" disabled>Download edited character</button>
+      <p id="download-hint" class="hint">To apply the download, close the game, back up the original save, then replace it with the edited file renamed to the original <code>characterN.ksd</code> filename. The game will not load the <code>_EDITED</code> filename automatically.</p>
+      <p id="msg" role="status" aria-live="polite"></p>
+    </form>
+
+    <section class="findings" aria-labelledby="findings-title">
+      <h2 id="findings-title">What this save can safely change</h2>
+      <dl>
+        <dt>Name, level and current-level XP</dt>
+        <dd>The name is in <code>character_data</code>; level and XP are at matching fields in both supplied <code>player_character</code> examples. These values can be edited.</dd>
+        <dt>Skills, inventory and other player data</dt>
+        <dd>These are preserved unchanged. Level changes do not directly rewrite skill or inventory data.</dd>
+        <dt>Character knowledge and map fog</dt>
+        <dd>Map fog can be kept, fully revealed, or reset to the supplied default grid. Character knowledge and quests are preserved unchanged.</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>Unofficial fan tools, not affiliated with Keen Games. Your files stay on your device.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="privacy.html">Privacy</a>
+        <a href="https://github.com/jakoballen/shroudforge" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button class="privacy-settings" type="button">Privacy settings</button>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/hash-wasm@4.11.0/dist/xxhash3.umd.min.js"></script>
+  <script type="module" src="assets/char/script.js?v=3"></script>
+</body>
+</html>
